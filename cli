@@ -1,0 +1,5 @@
+#!/bin/sh
+# Net worth tracker CLI wrapper. Runs scripts/cli.ts via the locally-installed
+# tsx (added in devDependencies) so there's no per-run npm fetch.
+cd "$(dirname "$0")"
+exec ./node_modules/.bin/tsx scripts/cli.ts "$@"

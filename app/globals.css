@@ -1,0 +1,84 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --accent: #7c9cff;
+  --pos: #4ade80;
+  --neg: #ef4444;
+  --bg: #0b0d10;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background:
+    radial-gradient(1200px 800px at 80% -10%, color-mix(in oklab, var(--accent) 18%, transparent), transparent 60%),
+    radial-gradient(900px 700px at -10% 110%, color-mix(in oklab, var(--accent) 10%, transparent), transparent 60%),
+    var(--bg);
+  color: #f4f5f7;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+}
+
+body.scrollable {
+  overflow: auto;
+}
+
+/* OBS browser-source mode: transparent from the first paint so OBS can
+   composite the page over live footage. Applied to both <html> and <body>
+   because OBS otherwise renders an opaque white during the initial frame. */
+html.widget,
+body.widget {
+  background: transparent !important;
+  overflow: hidden;
+}
+
+/* Readability scrim — soft radial + linear darkening that sits behind the
+   text but above the transparent background, so the numbers stay legible
+   regardless of what's underneath in the stream. */
+.obs-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(120% 80% at 70% 22%, rgba(0, 0, 0, 0.55), transparent 60%),
+    linear-gradient(
+      180deg,
+      rgba(0, 0, 0, 0.35) 0%,
+      transparent 30%,
+      transparent 70%,
+      rgba(0, 0, 0, 0.45) 100%
+    );
+}
+
+.mono {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.serif {
+  font-family: "Instrument Serif", serif;
+  font-weight: 400;
+}
+
+::selection {
+  background: color-mix(in oklab, var(--accent) 22%, transparent);
+  color: #f4f5f7;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}

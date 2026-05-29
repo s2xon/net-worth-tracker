@@ -1,0 +1,33 @@
+{
+  "name": "net-worth-tracker",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "test": "vitest run",
+    "cli": "tsx scripts/cli.ts"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.106.2",
+    "next": "^16.2.6",
+    "plaid": "^42.2.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "react-plaid-link": "^4.1.1",
+    "recharts": "2.13.0"
+  },
+  "devDependencies": {
+    "@types/node": "20.16.10",
+    "@types/react": "18.3.11",
+    "@types/react-dom": "18.3.0",
+    "autoprefixer": "10.4.20",
+    "postcss": "8.4.47",
+    "tailwindcss": "3.4.13",
+    "tsx": "^4.22.3",
+    "typescript": "5.6.2",
+    "vitest": "^4.1.7"
+  }
+}
